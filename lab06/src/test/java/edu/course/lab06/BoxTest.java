@@ -6,7 +6,7 @@ import  static org.junit.jupiter.api.Assertions.*;
 public class BoxTest {
 
     @Test
-    void stringBoxStoresAndReturnsString() {
+    void testStringBox() {
         Box<String> box = new Box<>("hello");
         assertEquals("hello", box.get());
         box.set("world");
@@ -14,7 +14,7 @@ public class BoxTest {
     }
 
     @Test
-    void integerBoxStoresAndReturnsInteger() {
+    void testIntegerBox() {
         Box <Integer> box = new Box<>(42);
         assertEquals(42, box.get());
         box.set(7);

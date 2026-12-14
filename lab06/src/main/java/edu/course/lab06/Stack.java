@@ -2,20 +2,30 @@ package edu.course.lab06;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 public final class Stack<T> {
     private final List<T> storage = new ArrayList<>();
 
     public void push(T value) {
-        throw new UnsupportedOperationException("...");
+        if (value == null) {
+            throw new IllegalArgumentException("null нельзя");
+        }
+        storage.add(value);
     }
 
     public T pop() {
-        throw new UnsupportedOperationException("...");
+        if (isEmpty()) {
+            throw new NoSuchElementException("стэк пустой");
+        }
+        return storage.remove(storage.size() -1);
     }
     
     public T peek() {
-        throw new UnsupportedOperationException("...");
+        if (isEmpty()) {
+            throw new NoSuchElementException("стэк пустой");
+        }
+        return storage.get(storage.size() -1);
     }
 
     public int size() {
